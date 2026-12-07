@@ -1,0 +1,16 @@
+node_modules/
+dist/
+test-results*/
+playwright-report/
+.preview*.log
+debug.log
+qa/*
+!qa/home-with-logo-2560.png
+!qa/art-direction/
+qa/art-direction/*
+!qa/art-direction/fonts.png
+!qa/art-direction/variant-center.png
+!qa/art-direction/motion.mp4
+!qa/typography/
+qa/typography/*
+!qa/typography/font-comparison.png

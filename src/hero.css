@@ -1,0 +1,84 @@
+.hero {
+  isolation: isolate;
+  position: relative;
+  min-height: max(42rem, 100svh);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #202725;
+  color: #fffaf3;
+}
+.hero-film, .hero-picture, .hero-shade { position: absolute; inset: 0; pointer-events: none }
+.hero-film { z-index: 0; overflow: hidden }
+.hero-picture { display: block; opacity: 0 }
+.hero-picture.is-previous { opacity: 1 }
+.hero-picture.is-active { z-index: 1; opacity: 1 }
+.hero-picture img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 55% 52% }
+.hero-picture.scene-spa-relax img { object-position: 52% 62%; filter: brightness(.65) }
+.hero-picture.scene-spa-exclusive img { object-position: center 54%; filter: brightness(.79) }
+.hero-shade {
+  z-index: 1;
+  background: linear-gradient(180deg, #0b12199e 0%, #0911171c 23%, #0c11182b 52%, #0d131660 72%, #0d1519de 100%),
+    linear-gradient(180deg,transparent 23%,#10172237 39%,#15191d40 55%,transparent 73%), radial-gradient(ellipse at 50% 46%, #13191b50, transparent 74%);
+}
+.hero-body, .hero-end { position: relative; z-index: 2 }
+.hero-body { display: grid; align-items: center; padding: 3rem 0 0; min-width: 0 }
+.hero-message { text-align: center; width: 100%; color: #fffdf6 }
+.hero-overline {
+  font: var(--inscription-weight) clamp(1.05rem, 1.56vw, 2.45rem)/1.35 var(--inscription);
+  letter-spacing: .13em; text-indent: .13em; text-transform: uppercase; margin: 0 0 clamp(12px,1.35vw,25px);
+}
+.hero h1 {
+  font: var(--inscription-weight) clamp(3.55rem, 8.16vw, 13.2rem)/1.02 var(--inscription);
+  letter-spacing: .065em; text-indent: .065em; white-space: nowrap; margin: 0;
+}
+.hero-line { display: inline-block; vertical-align: top; overflow: hidden; padding-block: .09em; margin-block: -.09em; text-indent: 0 }
+.hero-line > span { display: inline-block }
+.hero-end { padding-top: 16px }
+.scene-nav, .hero-baseline, .scene-meta, .scene-count, .scene-arrows, .scene-meta a { display: flex; align-items: center }
+.scene-nav, .hero-baseline { justify-content: space-between }
+.scene-nav { gap: 18px; padding-block: 0 clamp(12px,1.65vh,24px) }
+.scene-meta { gap: clamp(14px,1.55vw,28px) }
+.scene-count { gap: 9px; font: 500 .875rem/1.2 var(--sans); font-variant-numeric: tabular-nums }
+.scene-count i { width: clamp(19px,2.4vw,48px); height: 1px; background: #edece3a6 }
+.scene-meta a { gap: 6px; font: 490 clamp(1.0625rem,1.32vw,1.45rem)/1.25 var(--sans); color: inherit; text-decoration: none }
+.scene-meta a:hover { text-decoration: underline; text-underline-offset: .23em }
+.scene-meta a .site-arrow { width: 14px; height: 14px }
+.scene-arrows { gap: 8px }
+.scene-arrows .circle { color: white; border-color: #fffffcb3; background: #151a1a46 }
+.scene-arrows .circle:hover { background: #151a1ac9; border-color: white }
+.hero-search { scroll-margin-block: 24px }
+.hero-baseline { min-height: clamp(46px,6.1vh,70px); gap: 12px; font: 450 .8125rem/1.4 var(--sans); color: #f0eee7 }
+.hero-baseline a { display: inline-flex; gap: 9px; align-items: center; min-height: 40px }
+.hero-baseline .site-arrow { width: 15px; height: 15px }
+@media (max-width: 740px) {
+  .hero { min-height: max(38rem,100svh) }
+  .hero-body { padding: 0 var(--edge) clamp(2.5rem,5.5vh,4rem) }
+  .hero h1 { font-size: clamp(2.3rem,12.65vw,5.6rem); line-height: 1.01; letter-spacing: .061em; white-space: normal }
+  .hero-line { display: block; width: max-content; max-width: 100%; margin-inline: auto; overflow: clip }
+  .hero-overline { font-size: clamp(.85rem,2.9vw,1.15rem); letter-spacing: .11em; margin-bottom: 15px }
+  .hero-picture img { object-position: 50% 55% }
+  .hero-shade { background: linear-gradient(180deg,#0d171fc9, #10171e45 20%, #10171e82 43%, #11181c72 54%, #14191c73 65%, #0b1318ed 100%) }
+  .hero-end { padding-top: 12px }
+  .scene-nav { padding-bottom: 12px }
+  .scene-meta { gap: 10px }.scene-count { gap: 6px; font-size: .8125rem }.scene-meta a { font-size: 1.0625rem }
+  .scene-arrows .circle { width: 42px; height: 42px }.scene-arrows .site-arrow { width: 18px; height: 18px }
+  .hero-baseline { min-height: 44px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-film.switched .hero-picture.is-active { animation: scene-crossfade .64s ease-in-out backwards }
+  .hero-film { animation: hero-aperture 1.35s var(--ease) backwards }
+  .hero-picture.is-active img { animation: hero-focus 1.45s var(--ease) backwards }
+  .hero .header-inner { animation: header-arrive .66s .07s var(--ease) backwards }
+  .hero-overline { animation: inscription-enter .71s .18s var(--ease) backwards }
+  .hero-line > span { animation: carve-line .91s .26s cubic-bezier(.16,.76,.19,1) backwards }
+  .hero-line + .hero-line > span { animation-delay: .34s }
+  .scene-nav { animation: inscription-enter .6s .45s var(--ease) backwards }
+  .hero-search { animation: search-enter .67s .57s var(--ease) backwards }
+}
+@keyframes hero-aperture { from { clip-path: inset(0 1.3% 3%); } to { clip-path: inset(0) } }
+@keyframes scene-crossfade { from { opacity: 0 } }
+@keyframes hero-focus { from { transform: scale(1.047) } to { transform: scale(1) } }
+@keyframes header-arrive { from { opacity: .46; transform: translateY(-8px) } }
+@keyframes inscription-enter { from { opacity: .32; transform: translateY(7px) } }
+@keyframes carve-line { from { transform: translateY(103%) } to { transform: translateY(0) } }
+@keyframes search-enter { from { transform: translateY(12px); opacity: .46 } }

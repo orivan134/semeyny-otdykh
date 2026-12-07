@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#191c1b" />
+    <meta name="description" content="Три частных коттеджа со SPA в Серове. Сравните дома и выберите даты в демонстрационной системе бронирования." />
+    <link rel="icon" href="./favicon.png" type="image/png" sizes="64x64" />
+    <title>Семейный отдых — коттеджи и SPA в Серове</title>
+    <style>
+      .arrival { min-height:100svh; box-sizing:border-box; display:grid; align-content:center; text-align:center; color:#fffaf3; padding:24px;
+        background:linear-gradient(#12182055,#10161b66),url('/media/a-frame.webp') center / cover }
+      .arrival p { font:500 .95rem/1.5 system-ui,sans-serif; margin:0 }
+      .arrival h1 { font:600 clamp(2.7rem,8vw,13rem)/1.07 Georgia,serif; letter-spacing:.065em; margin:.2em 0 }
+      .arrival small { position:absolute; bottom:22px; right:24px; font: .85rem/1.5 system-ui,sans-serif }
+      .inner-route .arrival { display:none }
+      @media(max-width:1000px) and (max-aspect-ratio:4/5) {
+        .arrival { background-image:linear-gradient(#12182055,#10161b66),url('/media/a-frame-portrait.webp') }
+      }
+    </style>
+    <script>
+      if (location.hash && !/^#\/?(?:\?|$)/.test(location.hash)) document.documentElement.classList.add('inner-route')
+    </script>
+  </head>
+  <body style="margin:0;background:#191c1b">
+    <div id="root">
+      <section class="arrival" aria-label="Семейный отдых">
+        <p>КОТТЕДЖИ И SPA В СЕРОВЕ</p><h1>ВРЕМЯ ДЛЯ СВОИХ</h1>
+        <small>A-frame &amp; SPA · Демо-изображение</small>
+        <noscript><p>SPA Exclusive, A-frame &amp; SPA и SPA Relax. Для выбора дат и расчёта стоимости включите JavaScript.</p></noscript>
+      </section>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

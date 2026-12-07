@@ -1,0 +1,64 @@
+name: Publish Retreat OS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retreat-os-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Locate application
+        id: app
+        run: |
+          if [ -f retreat-os/pnpm-lock.yaml ]; then
+            echo "dir=retreat-os" >> "$GITHUB_OUTPUT"
+          else
+            test -f pnpm-lock.yaml
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install pnpm
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - name: Install dependencies
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: pnpm install --frozen-lockfile
+      - name: Run domain tests
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: pnpm test
+      - name: Build static site
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: pnpm build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ steps.app.outputs.dir }}/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish

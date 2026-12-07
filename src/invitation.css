@@ -1,0 +1,125 @@
+.booking-invitation {
+  --invitation-paper: #f8f6f0;
+  --invitation-pine: #293d32;
+  padding-block: clamp(42px, 5vw, 88px);
+  background: #292d28;
+  color: var(--ink);
+}
+.invitation-plate {
+  position: relative;
+  isolation: isolate;
+  width: min(89%, 1728px);
+  margin-inline: auto;
+  padding: clamp(48px, 4vw, 64px);
+}
+.invitation-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--invitation-paper);
+  transform-origin: bottom;
+}
+.invitation-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, .52fr);
+  align-items: end;
+  column-gap: clamp(32px, 5vw, 96px);
+  margin-block-end: clamp(32px, 3vw, 48px);
+}
+.booking-invitation .section-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.75rem, 4.4vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: .045em;
+}
+.invitation-heading h2 span { display: block }
+.invitation-heading p {
+  max-width: 37ch;
+  justify-self: end;
+  margin: 0;
+  color: #414940;
+  font: 430 clamp(1rem, 1.16vw, 1.25rem)/1.52 var(--sans);
+  text-wrap: pretty;
+}
+.booking-invitation .bk-search {
+  --bk-boundary: #878b80;
+  --bk-divider: #a1a599;
+  --bk-label: #4d554c;
+  --bk-active-field: #ebece3;
+  --field-inset: clamp(14px, 1.55vw, 26px);
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1.22fr) minmax(0, .8fr) minmax(170px, 1fr);
+}
+.booking-invitation .bk-search .bk-field {
+  min-height: 62px;
+  padding: 8px var(--field-inset);
+  gap: 2px;
+}
+.booking-invitation .bk-field-label { font-size: .875rem; line-height: 1.35 }
+.booking-invitation label.bk-field .bk-field-label {
+  position: absolute;
+  z-index: 1;
+  inset: 8px auto auto var(--field-inset);
+  pointer-events: none;
+}
+.booking-invitation .bk-select-wrap { position: static }
+.booking-invitation .bk-select-wrap select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 25px calc(var(--field-inset) + 22px) 7px var(--field-inset);
+  text-overflow: ellipsis;
+}
+.booking-invitation .bk-select-wrap .bk-icon { inset-inline-end: var(--field-inset); top: calc(50% + 8px) }
+.booking-invitation .bk-select-wrap select,
+.booking-invitation .bk-trigger-value { font-size: clamp(1rem, 1.12vw, 1.25rem); line-height: 1.3 }
+.booking-invitation .bk-search .bk-search-submit {
+  min-height: 62px;
+  margin: 0;
+  padding-inline: var(--field-inset);
+  background: var(--invitation-pine);
+  color: #fffdf6;
+  font-size: clamp(1rem, 1.08vw, 1.1875rem);
+}
+.booking-invitation .bk-search :is(select, .bk-date-trigger):focus-visible {
+  outline: 2px solid #32664d;
+  outline-offset: -3px;
+}
+@media (max-width: 1050px) {
+  .invitation-plate { width: 92%; padding: clamp(24px, 3.2vw, 36px) }
+  .invitation-heading { column-gap: 26px }
+  .booking-invitation .section-title { font-size: clamp(2.375rem, 5.25vw, 3rem) }
+  .booking-invitation .bk-search {
+    --field-inset: 10px;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.32fr) minmax(0, .8fr) minmax(186px, 1fr);
+  }
+  .booking-invitation .bk-select-wrap select { padding-inline-end: calc(var(--field-inset) + 18px) }
+  .booking-invitation .bk-trigger-value { gap: 6px }
+  .booking-invitation .bk-search .bk-search-submit { gap: 7px }
+  .booking-invitation .bk-search-submit .bk-icon { width: 18px; height: 18px }
+}
+@media (max-width: 760px) {
+  .booking-invitation { padding-block: clamp(32px, 7vw, 46px) }
+  .invitation-plate { width: calc(100% - 32px); padding: clamp(21px, 5.5vw, 36px) }
+  .invitation-heading { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-block-end: 26px }
+  .booking-invitation .section-title { font-size: clamp(1.7rem, 8.6vw, 3.25rem); line-height: 1.06; letter-spacing: .035em }
+  .invitation-heading p { justify-self: start }
+  .booking-invitation .bk-search { grid-template-columns: minmax(0, 1fr); --field-inset: 14px }
+  .booking-invitation .bk-search .bk-field { border-bottom: 1px solid var(--bk-divider) }
+  .booking-invitation .bk-search .bk-field::after { display: none }
+}
+@media (max-width: 349px) {
+  .invitation-plate { padding-inline: 16px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-enter::before { animation: invitation-unfold .56s var(--ease) backwards }
+  .invitation-enter .invitation-heading h2 span { animation: invitation-letter .45s 45ms var(--ease) backwards }
+  .invitation-enter .invitation-heading h2 span + span { animation-delay: 95ms }
+  .invitation-enter .bk-search { animation: invitation-fields .38s 80ms ease-out backwards }
+}
+@keyframes invitation-unfold { from { transform: scaleY(.94) } }
+@keyframes invitation-letter { from { clip-path: inset(0 0 35%); transform: translateY(5px) } }
+@keyframes invitation-fields { from { opacity: .8 } }

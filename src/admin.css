@@ -1,0 +1,1604 @@
+@import '@fontsource-variable/golos-text/wght.css';
+
+.ros {
+  --ink: #26352f;
+  --muted: #59665f;
+  --line: #d7ddd4;
+  --canvas: #f7f8f3;
+  --paper: #fffffc;
+  --green: #2e5144;
+  --pale: #e2ece4;
+  --prop-width: 154px;
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--canvas);
+  color: var(--ink);
+  color-scheme: light;
+  font:
+    normal 14px/1.45 'Golos Text Variable',
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.ros *,
+.ros *::before,
+.ros *::after {
+  box-sizing: border-box;
+}
+.ros ::selection {
+  background: #d3e4d7;
+  color: #23332a;
+}
+.ros h1,
+.ros h2,
+.ros h3,
+.ros p,
+.ros figure,
+.ros dl,
+.ros dd,
+.ros ol,
+.ros ul {
+  margin: 0;
+}
+.ros h1,
+.ros h2,
+.ros h3,
+.ros h4 {
+  color: var(--ink);
+  font-family: inherit;
+  text-transform: none;
+  font-style: normal;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.ros h1 {
+  font-size: 34px;
+  letter-spacing: -0.038em;
+  line-height: 1.12;
+}
+.ros h2 {
+  font-size: 21px;
+  letter-spacing: -0.028em;
+  line-height: 1.25;
+}
+.ros h3 {
+  font-size: 16px;
+  letter-spacing: -0.016em;
+  line-height: 1.3;
+}
+.ros button,
+.ros select,
+.ros input,
+.ros textarea {
+  font: inherit;
+  letter-spacing: 0;
+  color: inherit;
+  text-transform: none;
+  margin: 0;
+}
+.ros button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: inherit;
+}
+.ros button:disabled {
+  cursor: default;
+}
+.ros a {
+  color: inherit;
+  text-decoration: none;
+}
+.ros button,
+.ros a,
+.ros input,
+.ros select,
+.ros textarea,
+.ros summary {
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: 3px;
+}
+.ros :focus-visible {
+  outline: 2px solid #166746;
+}
+.ros input,
+.ros select,
+.ros textarea {
+  caret-color: var(--green);
+}
+.ros svg {
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+.ros .ros-btn,
+.ros .ros-icon,
+.ros .ros-text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 39px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.25;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+.ros .ros-btn,
+.ros .ros-icon {
+  border: 1px solid #cbd2c8;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 13px;
+  text-align: center;
+}
+.ros .ros-btn:hover,
+.ros .ros-icon:hover {
+  background: #eff2eb;
+  border-color: #9baa9c;
+}
+.ros .ros-btn.primary {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.ros .ros-btn.primary:hover {
+  background: #203d32;
+}
+.ros .ros-btn.danger {
+  color: #8c3730;
+  border-color: #d3b7b0;
+}
+.ros .ros-btn.danger:hover {
+  background: #f6e8e4;
+}
+.ros .ros-btn:disabled {
+  opacity: 0.53;
+}
+.ros .ros-icon {
+  width: 39px;
+  padding: 6px;
+}
+.ros .ros-text-link {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.ros-skip {
+  position: fixed;
+  top: -6em;
+  left: 12px;
+  z-index: 20;
+  padding: 12px;
+  background: var(--paper);
+}
+.ros-skip:focus {
+  top: 10px;
+}
+.ros-sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 27px 15px 20px;
+  background: #edf0e9;
+  border-right: 1px solid var(--line);
+  z-index: 3;
+  overflow-y: auto;
+}
+.ros-brand-row {
+  padding: 0 7px;
+}
+.ros-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.ros-brand span {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.ros-brand em {
+  color: #536454;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 630;
+  letter-spacing: 0.01em;
+}
+.ros .ros-menu {
+  display: none;
+}
+.ros-sidebar nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 45px;
+}
+.ros-sidebar nav a,
+.ros-profile > a {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-weight: 520;
+  color: #4a584f;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+.ros-sidebar nav a:hover,
+.ros-profile > a:hover {
+  background: #e1e7de;
+}
+.ros-sidebar nav a[aria-current] {
+  background: #d8e3d8;
+  color: #223f31;
+  font-weight: 650;
+}
+.ros-sidebar nav a small {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 650;
+  color: #345240;
+  background: #d8e4d6;
+  min-width: 19px;
+  height: 19px;
+  text-align: center;
+  line-height: 19px;
+  border-radius: 4px;
+}
+.ros-profile {
+  margin-top: auto;
+  padding-top: 50px;
+}
+.ros-profile > a svg:last-child {
+  margin-left: auto;
+}
+.ros-profile-name {
+  border-top: 1px solid #d2dacf;
+  margin: 14px 0 0;
+  padding: 18px 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ros-profile-name > b {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  background: #dde4db;
+  color: #354c3c;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ros-profile-name > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.ros-profile-name small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.ros-main {
+  min-width: 0;
+  max-width: 1840px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 2.8vw 60px;
+}
+.ros-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 33px;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.ros-context > span:first-child {
+  overflow-wrap: anywhere;
+}
+.ros-context i:not(.ros-demo i) {
+  padding: 0 11px;
+  font-style: normal;
+  color: #8c988e;
+}
+.ros-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.ros-demo i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #607d62;
+}
+.ros-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+.ros .ros-heading .ros-btn {
+  min-height: 42px;
+  padding-inline: 16px;
+}
+.ros-view {
+  animation: ros-view-in 0.16s ease-out;
+}
+@keyframes ros-view-in {
+  from {
+    opacity: 0.88;
+    transform: translateY(2px);
+  }
+}
+.ros-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 0 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 0;
+}
+.ros-stats > div {
+  min-width: 0;
+  padding: 0 19px;
+  border-right: 1px solid var(--line);
+}
+.ros-stats > div:last-child {
+  border: 0;
+}
+.ros-stats span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.ros-stats strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 580;
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+  margin-top: 5px;
+}
+.ros-timeline-section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  overflow: clip;
+}
+.ros-toolbar,
+.ros-period,
+.ros-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.ros-toolbar {
+  padding: 15px 16px;
+  justify-content: space-between;
+}
+.ros-period {
+  gap: 5px;
+}
+.ros-period strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  padding: 0 3px;
+}
+.ros-period strong small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.ros .ros-period .ros-icon {
+  width: 32px;
+  min-height: 36px;
+  border-color: transparent;
+}
+.ros .ros-period .ros-btn {
+  margin-left: 4px;
+}
+.ros-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f2f4ef;
+}
+.ros-segment button {
+  min-height: 30px;
+  border-radius: 3px;
+  padding: 3px 9px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.ros-segment button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 3px #25392922;
+  font-weight: 630;
+}
+.ros-grid-scroll {
+  overflow-x: auto;
+  width: 100%;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a7b6aa #f3f5ef;
+}
+.ros-schedule {
+  min-width: calc(var(--prop-width) + var(--days) * 62px);
+  width: 100%;
+}
+.ros-grid-row {
+  display: grid;
+  grid-template-columns: var(--prop-width) repeat(var(--days), minmax(0, 1fr));
+}
+.ros-grid-header {
+  background: #f2f5ee;
+  border-block: 1px solid var(--line);
+}
+.ros-property-label {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fcfdf8;
+  border-right: 1px solid #cbd4ca;
+  padding: 10px 14px;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.ros-grid-header .ros-property-label {
+  background: #f2f5ee;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ros-property-label strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+}
+.ros-property-label small,
+.ros-table td small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.ros-day {
+  min-height: 59px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  border-right: 1px solid var(--line);
+  padding: 4px 0;
+}
+.ros-day span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.ros-day b {
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.ros-day.weekend {
+  background: #eaf0e8;
+}
+.ros-day.current b {
+  background: var(--green);
+  color: white;
+  border-radius: 50%;
+}
+.ros-resource {
+  position: relative;
+  min-height: 72px;
+  border-bottom: 1px solid var(--line);
+}
+.ros-cell {
+  border-right: 1px solid var(--line) !important;
+  display: grid;
+  place-items: center;
+  color: #4c6a51 !important;
+  transition: background-color 0.14s;
+}
+.ros-cell.weekend {
+  background: #f7f9f4;
+}
+.ros-cell.current {
+  background: #f0f6ee;
+}
+.ros-cell svg {
+  opacity: 0;
+}
+.ros-cell:enabled:hover,
+.ros-cell:focus-visible {
+  background: #e5eee3;
+}
+.ros-cell:enabled:hover svg,
+.ros-cell:focus-visible svg {
+  opacity: 1;
+}
+.ros-band {
+  z-index: 1;
+  align-self: center;
+  min-width: 0;
+  margin: 0 3px !important;
+  padding: 8px 9px !important;
+  height: 49px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--status-bg) !important;
+  color: var(--status-ink) !important;
+  transition: filter 0.14s;
+}
+.ros-band strong,
+.ros-band small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.ros-band strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+.ros-band small {
+  font-size: 11px;
+  margin-top: 0;
+}
+.ros-band:hover {
+  filter: brightness(0.95);
+}
+.ros-band.fresh {
+  box-shadow: inset 0 0 0 2px var(--status-ink);
+}
+.ros .st-new,
+.ros .st-pending {
+  --status-bg: #f3e5bf;
+  --status-ink: #654e20;
+  --dot: #976b17;
+}
+.ros .st-pending {
+  --status-bg: #efe0ce;
+  --status-ink: #674723;
+  --dot: #a16e3e;
+}
+.ros .st-confirmed {
+  --status-bg: #dae9d9;
+  --status-ink: #2f5036;
+  --dot: #577e52;
+}
+.ros .st-checked-in {
+  --status-bg: #d9e7ee;
+  --status-ink: #355367;
+  --dot: #547a94;
+}
+.ros .st-completed,
+.ros .st-cancelled,
+.ros .st-expired {
+  --status-bg: #e6e8e3;
+  --status-ink: #49534a;
+  --dot: #71796f;
+}
+.ros .st-block {
+  --status-bg: repeating-linear-gradient(130deg, #e4e6df, #e4e6df 4px, #eff0eb 4px, #eff0eb 8px);
+  --status-ink: #495245;
+  --dot: #80877b;
+}
+.ros-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--status-bg);
+  color: var(--status-ink);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 570;
+  line-height: 1.35;
+  width: max-content;
+  max-width: 100%;
+}
+.ros-status i {
+  background: var(--dot);
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ros-legend {
+  display: flex;
+  gap: 6px 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+}
+.ros-legend .ros-status {
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 450;
+}
+.ros-legend .ros-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.ros-queue {
+  margin-top: 31px;
+}
+.ros-section-title,
+.ros-list-head,
+.ros-property-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.ros-section-title h2 small {
+  margin-left: 4px;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.ros-section-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--green);
+  font-size: 13px;
+  min-height: 36px;
+}
+.ros-section-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ros-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  width: 100%;
+  overflow: auto;
+}
+.ros-table {
+  font: inherit;
+  color: var(--ink);
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ros-table td,
+.ros-table th {
+  padding: 12px;
+  border: none;
+  text-align: left;
+}
+.ros-table thead {
+  background: #f1f3ed;
+  color: var(--muted);
+}
+.ros-table th {
+  font-size: 12px;
+  font-weight: 530;
+  padding-block: 10px;
+}
+.ros-table tbody tr {
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.ros-table tbody tr:hover {
+  background: #f1f6ee;
+}
+.ros .ros-table-link {
+  font-weight: 630;
+  max-width: 21ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ros-table-link:hover {
+  text-decoration: underline;
+}
+.ros-code {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.ros-book-mobile {
+  display: none;
+}
+.ros-empty {
+  background: var(--paper);
+  border: 1px dashed #c3cdc2;
+  border-radius: 6px;
+  padding: 24px;
+  color: var(--muted);
+}
+.ros-empty .ros-btn {
+  margin-top: 12px;
+}
+.ros-filters,
+.ros-list-head,
+.ros-tabs {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ros-tabs {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+  gap: 3px 12px;
+}
+.ros-tabs button {
+  padding: 10px 4px 11px;
+  min-height: 42px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ros-tabs button small {
+  font-size: 11px;
+  margin-left: 2px;
+}
+.ros-tabs button[aria-pressed='true'] {
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 650;
+}
+.ros-filters {
+  padding-top: 2px;
+  margin-bottom: 18px;
+}
+.ros-filters .ros-field {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+.ros-filters .ros-field:first-child {
+  flex-basis: 210px;
+}
+.ros-list-head {
+  align-items: center;
+  font-size: 13px;
+}
+.ros-list-head > label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ros-list-head select {
+  padding: 6px 8px;
+  width: auto;
+}
+.ros-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+}
+.ros-field > span,
+.ros-check-days legend {
+  color: #46564b;
+  font-size: 12px;
+  font-weight: 550;
+}
+.ros select,
+.ros input:not([type='checkbox']),
+.ros textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #bcc8ba;
+  border-radius: 5px;
+  transition: border-color 0.16s;
+  line-height: 1.4;
+}
+.ros input:read-only {
+  background: #f1f4ef;
+}
+.ros select:hover,
+.ros input:hover,
+.ros textarea:hover {
+  border-color: #889f8c;
+}
+.ros input::placeholder,
+.ros textarea::placeholder {
+  color: #67736a;
+  opacity: 1;
+}
+.ros textarea {
+  resize: vertical;
+}
+.ros .ros-intro {
+  color: var(--muted);
+  margin: -8px 0 22px;
+  font-size: 14px;
+}
+.ros-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  padding: 0;
+  margin: 0 0 0 auto;
+  width: min(475px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  border: none;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: -7px 0 35px #19281e27;
+}
+.ros-drawer[open] {
+  animation: ros-drawer-in 0.19s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ros-drawer::backdrop {
+  background: #1d2c256b;
+}
+@keyframes ros-drawer-in {
+  from {
+    transform: translateX(25px);
+    opacity: 0.55;
+  }
+}
+.ros-drawer-title {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 23px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ros-drawer-title h2 {
+  font-size: 22px;
+}
+.ros-drawer-body {
+  padding: 22px 24px 40px;
+}
+.ros-form {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+}
+.ros-form > .ros-btn {
+  justify-self: start;
+}
+.ros-form > .ros-btn.wide {
+  width: 100%;
+  margin-top: 4px;
+}
+.ros-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.ros-form-section {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  margin-top: 3px;
+}
+.ros-form-section p,
+.ros-sub {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ros .ros-error,
+.ros .ros-warning,
+.ros-note {
+  padding: 11px 13px;
+  background: #f6eee0;
+  border-radius: 5px;
+  line-height: 1.5;
+  color: #72531c;
+  font-size: 13px;
+}
+.ros .ros-error {
+  color: #782f29;
+  background: #fae9e5;
+}
+.ros-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ros .ros-guest-name {
+  font-size: 27px;
+  letter-spacing: -0.035em;
+  margin: 16px 0 4px;
+  overflow-wrap: anywhere;
+}
+.ros-dl {
+  margin-block: 18px !important;
+}
+.ros-dl > div,
+.ros-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ros-dl dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ros-dl dd {
+  font-weight: 550;
+  text-align: right;
+}
+.ros-note {
+  color: var(--ink);
+  background: #eff3eb;
+}
+.ros-note p {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.ros-details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 7px;
+}
+.ros-details summary {
+  padding-block: 7px;
+  font-weight: 550;
+  font-size: 13px;
+  color: var(--green);
+  cursor: pointer;
+}
+.ros-actions,
+.ros-detail-actions,
+.ros-confirm > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ros-detail-actions {
+  margin-top: 20px;
+}
+.ros-confirm {
+  margin-block: 14px;
+  padding: 14px;
+  border-radius: 5px;
+  background: #f5eee7;
+}
+.ros-confirm strong {
+  color: #62473b;
+}
+.ros-confirm p {
+  margin-top: 5px;
+}
+.ros-confirm > div {
+  margin-top: 10px;
+}
+.ros .ros-history-title {
+  margin: 24px 0 12px;
+}
+.ros-history {
+  list-style: none;
+  padding: 0;
+}
+.ros-history li {
+  padding: 9px 0;
+  display: grid;
+  gap: 3px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ros-history time,
+.ros-history li > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ros-history strong {
+  font-weight: 550;
+}
+.ros-property-list {
+  display: grid;
+  gap: 16px;
+}
+.ros-property-item {
+  display: grid;
+  grid-template-columns: minmax(160px, 24%) 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.ros-property-item figure {
+  position: relative;
+  min-height: 200px;
+  background: var(--line);
+}
+.ros-property-item img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.ros-property-item figcaption {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 3px 6px;
+  background: #1c2a22d9;
+  color: #fff;
+  font-size: 11px;
+}
+.ros-property-copy {
+  min-width: 0;
+  padding: 18px 20px;
+}
+.ros-property-title {
+  justify-content: start;
+  margin-bottom: 8px;
+}
+.ros-property-copy > p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ros-property-copy .ros-facts {
+  font-weight: 550;
+  color: var(--ink);
+}
+.ros-property-copy .ros-actions {
+  margin-top: 12px;
+}
+.ros-amenities {
+  padding: 6px 0 10px 18px;
+  columns: 2;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ros-block-links {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+}
+.ros-block-links button {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-size: 12px;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ros-rate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(225px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.ros-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 20px;
+}
+.ros-panel + .ros-panel {
+  margin-top: 16px;
+}
+.ros-panel > h2 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+.ros-panel > p {
+  margin: 8px 0 14px;
+}
+.ros-check-days {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ros-check-days legend {
+  padding: 0;
+  margin-bottom: 7px;
+}
+.ros-check-days label {
+  position: relative;
+  cursor: pointer;
+}
+.ros-check-days input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.ros-check-days span {
+  min-width: 36px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 13px;
+}
+.ros-check-days input:checked + span {
+  background: var(--pale);
+  font-weight: 650;
+  border-color: #728e74;
+}
+.ros-check-days input:focus-visible + span {
+  outline: 2px solid #166746;
+  outline-offset: 2px;
+}
+.ros-specials {
+  list-style: none;
+  padding: 0 0 16px;
+}
+.ros-specials li {
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.ros-specials strong,
+.ros-specials small {
+  display: block;
+}
+.ros-specials small,
+.ros-dl small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ros-dl small {
+  display: block;
+}
+.ros-calculator {
+  background: #f1f5ee;
+}
+.ros-total {
+  border: none;
+  align-items: center;
+  color: var(--green);
+}
+.ros-total strong {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+.ros-settings {
+  max-width: 680px;
+}
+.ros-toast {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 10;
+  max-width: calc(100% - 24px);
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  background: #284739;
+  color: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  pointer-events: none;
+  transition:
+    transform 0.18s,
+    opacity 0.18s;
+  box-shadow: 0 4px 16px #17251d24;
+}
+.ros-toast.shown {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+@media (min-width: 1700px) {
+  .ros {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .ros-main {
+    padding-top: 30px;
+  }
+  .ros-resource {
+    min-height: 83px;
+  }
+}
+@media (max-width: 1180px) {
+  .ros {
+    grid-template-columns: 182px minmax(0, 1fr);
+    --prop-width: 135px;
+  }
+  .ros-main {
+    padding-inline: 22px;
+  }
+  .ros-sidebar {
+    padding-inline: 10px;
+  }
+  .ros-stats > div {
+    padding: 0 12px;
+  }
+  .ros-table td,
+  .ros-table th {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 940px) {
+  .ros {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ros-sidebar {
+    position: relative;
+    height: auto;
+    padding: 12px 20px 0;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    overflow: visible;
+  }
+  .ros-brand-row {
+    padding: 0;
+  }
+  .ros-brand svg {
+    width: 30px;
+    height: 30px;
+  }
+  .ros-sidebar nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 3px 0 6px;
+  }
+  .ros-sidebar nav a {
+    min-height: 38px;
+    gap: 7px;
+    padding-inline: 11px;
+  }
+  .ros-profile {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 0;
+  }
+  .ros-profile > a {
+    min-height: 31px;
+    font-size: 12px;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+  .ros-profile > a svg:first-child,
+  .ros-profile-name {
+    display: none;
+  }
+  .ros-main {
+    padding-top: 16px;
+  }
+  .ros-context {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+  }
+  .ros-table-wrap .ros-table {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .ros {
+    --prop-width: 107px;
+  }
+  .ros h1 {
+    font-size: 28px;
+  }
+  .ros-context {
+    margin-bottom: 16px;
+  }
+  .ros-main {
+    padding: 14px 14px 45px;
+  }
+  .ros-sidebar {
+    padding: 8px 14px;
+    display: block;
+  }
+  .ros-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ros .ros-menu {
+    display: inline-flex;
+  }
+  .ros-sidebar nav,
+  .ros-profile {
+    display: none;
+  }
+  .ros-sidebar nav.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px 0 0;
+  }
+  .ros-profile.is-open {
+    display: block;
+    margin-top: 5px;
+  }
+  .ros-profile > a {
+    padding-inline: 11px;
+    justify-content: start;
+    min-height: 44px;
+  }
+  .ros-profile > a svg:last-child {
+    margin: 0;
+  }
+  .ros-heading {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .ros-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px 0;
+    padding: 13px 0;
+    margin-bottom: 14px;
+  }
+  .ros-stats > div:nth-child(3) {
+    border: 0;
+  }
+  .ros-stats strong {
+    font-size: 22px;
+  }
+  .ros-stats span {
+    font-size: 11px;
+  }
+  .ros-toolbar {
+    padding: 10px 8px;
+    gap: 7px;
+  }
+  .ros-period,
+  .ros-toolbar-right {
+    gap: 3px;
+  }
+  .ros-period strong {
+    font-size: 14px;
+  }
+  .ros-period strong small {
+    display: none;
+  }
+  .ros .ros-btn,
+  .ros .ros-icon,
+  .ros-segment button,
+  .ros-tabs button,
+  .ros-sidebar nav a,
+  .ros-check-days span {
+    min-height: 44px;
+  }
+  .ros .ros-period .ros-icon {
+    min-height: 44px;
+  }
+  .ros .ros-segment button {
+    min-height: 36px;
+    padding-inline: 7px;
+  }
+  .ros-toolbar-right {
+    justify-content: space-between;
+    flex: 1 0 100%;
+    gap: 5px;
+  }
+  .ros-toolbar-right .ros-btn {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .ros-property-label {
+    padding-inline: 8px;
+  }
+  .ros-property-label strong {
+    font-size: 12px;
+  }
+  .ros-property-label small {
+    font-size: 10px;
+  }
+  .ros-legend {
+    padding: 10px;
+    gap: 5px 10px;
+  }
+  .ros-queue {
+    margin-top: 20px;
+  }
+  .ros-section-title {
+    margin-bottom: 6px;
+    gap: 4px;
+  }
+  .ros-section-title h2 {
+    font-size: 19px;
+  }
+  .ros-list-head {
+    align-items: start;
+  }
+  .ros-list-head label {
+    flex-wrap: wrap;
+  }
+  .ros-filters {
+    gap: 8px;
+  }
+  .ros-filters .ros-field:first-child {
+    flex-basis: 100%;
+  }
+  .ros-tabs {
+    gap: 0 6px;
+  }
+  .ros-table-wrap {
+    display: none;
+  }
+  .ros-book-mobile {
+    display: grid;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .ros-book-mobile button {
+    padding: 12px;
+    display: grid;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+    width: 100%;
+    text-align: left;
+  }
+  .ros-book-mobile button:last-child {
+    border-bottom: none;
+  }
+  .ros-book-mobile button > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .ros-book-mobile strong {
+    overflow-wrap: anywhere;
+  }
+  .ros-book-mobile button > span,
+  .ros-book-mobile button > small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .ros-book-mobile .ros-status {
+    font-size: 10px;
+  }
+  .ros-drawer-title {
+    padding: 12px 16px;
+  }
+  .ros-drawer-body {
+    padding: 17px 16px 35px;
+  }
+  .ros select,
+  .ros input:not([type='checkbox']),
+  .ros textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .ros-property-item {
+    grid-template-columns: 1fr;
+  }
+  .ros-property-item figure {
+    height: 150px;
+    min-height: 0;
+  }
+  .ros-property-copy,
+  .ros-panel {
+    padding: 14px;
+  }
+  .ros-rate-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ros-form {
+    gap: 12px;
+  }
+  .ros-pair {
+    gap: 8px;
+  }
+  .ros-amenities {
+    columns: 1;
+  }
+}
+@media (max-width: 370px) {
+  .ros {
+    --prop-width: 93px;
+  }
+  .ros-context {
+    font-size: 11px;
+  }
+  .ros-stats > div {
+    padding-inline: 8px;
+  }
+  .ros-period {
+    gap: 0;
+  }
+  .ros-period strong {
+    font-size: 13px;
+  }
+  .ros-period .ros-btn {
+    padding-inline: 7px;
+    margin-left: 0 !important;
+  }
+  .ros-drawer .ros-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ros *,
+  .ros *::before,
+  .ros *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
